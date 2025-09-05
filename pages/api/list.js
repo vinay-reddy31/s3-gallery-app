@@ -7,8 +7,11 @@ export default async function handler(req, res) {
   }
 
   try {
+    const bucket = req.query.bucket || process.env.AWS_S3_BUCKET;
+    if (!bucket) return res.status(400).json({ message: "bucket is required" });
+
     const command = new ListObjectsV2Command({
-      Bucket: process.env.AWS_S3_BUCKET,
+      Bucket: bucket,
     });
 
     const data = await s3.send(command);
@@ -20,7 +23,7 @@ export default async function handler(req, res) {
         lastModified: item.LastModified,
       })) || [];
 
-    return res.status(200).json({ files });
+    return res.status(200).json({ files, bucket });
   } catch (error) {
     console.error("List error:", error);
     return res.status(500).json({ message: "Listing failed", error });
