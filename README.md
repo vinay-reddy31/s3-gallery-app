@@ -6,6 +6,9 @@ It provides a simple UI to upload images/videos, list them, downlaod images/vide
 
 This app is useful for projects where you want a self-hosted image gallery backed by cloud or local object storage.
 
+<img width="1638" height="543" alt="image" src="https://github.com/user-attachments/assets/2e9c139b-d507-4c74-88b8-db23f6493aa4" />
+
+
 
 ## 🚀 Features
 
