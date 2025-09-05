@@ -6,11 +6,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ message: "Method not allowed" });
   }
 
-  const { key } = req.query;
+  const { key, bucket } = req.query;
 
   try {
     const command = new DeleteObjectCommand({
-      Bucket: process.env.AWS_S3_BUCKET,
+      Bucket: bucket || process.env.AWS_S3_BUCKET,
       Key: key,
     });
 
